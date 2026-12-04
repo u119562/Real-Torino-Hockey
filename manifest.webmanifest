@@ -1,16 +1,38 @@
 {
-  "name": "Real Torino Hockey Club",
+  "id": "./",
+  "name": "Real Torino Hockey Club – Calendario e trasferte",
   "short_name": "Real Torino",
-  "description": "Calendario, trasferte e statistiche Real Torino Hockey Club",
-  "start_url": "./index.html",
+  "description": "Calendario, raggruppamenti, tornei, trasferte e statistiche del Real Torino Hockey Club.",
+  "lang": "it",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#0d1c30",
   "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#080d18",
   "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},
-    {"src":"icons/icon-512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }

@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1c30">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <title>Real Torino – calendario e trasferte</title>
 <style>
 :root{--ink:#000;--ice:#f2f3f5;--card:#fff;--line:#dcdee3;--red:#c8102e;--mut:#676b73;--acc:#0a66c2}
@@ -420,6 +418,16 @@ html{scroll-padding-top:12px}
 @container gl (max-width:760px){.gk{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2b{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#p-gol{padding:12px;border-radius:16px}#p-gol .card,#p-gol .panel{padding:12px}.gban{padding:20px 16px}.gk .kp .ico{width:38px;height:38px}.gk .kp b{font-size:1.5rem}}
 </style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Calendario, raggruppamenti, tornei, trasferte e statistiche del Real Torino Hockey Club.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Real Torino">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
 </head>
 <body>
 <aside class="sb" id="sb" aria-label="Pagine">
@@ -634,7 +642,10 @@ const M=[
  [["9:00–9:15","A","Aosta",1],["9:20–9:35","A","Pinerolo",1],["9:40–9:55","A","Valpellice",1],["10:00–10:15","A","Aosta",1],["10:20–10:35","A","Pinerolo",1],["10:40–10:55","A","Valpellice",1]],
  ["Raggruppamento U10 Torino · giornata promozionale senza classifica","4 contro 4 · partite da 15 minuti · andata e ritorno","Cambio volante delle linee ogni 60 secondi al suono della sirena (nessun giocatore potrà svolgere due cambi consecutivi)","Ingaggio a centro campo solo a inizio partita","Spogliatoi: Real Torino e Aosta n. 3 e 7 · Pinerolo e Valpellice n. 42 · Femmine n. 13","Programma completo, Campo B: 9:00 Pinerolo – Valpellice · 9:20 Valpellice – Aosta · 9:40 Pinerolo – Aosta · 10:00 Pinerolo – Valpellice · 10:20 Valpellice – Aosta · 10:40 Pinerolo – Aosta"],
  "Campo A (Real Torino) e Campo B"],
-["2026-12-05","11:00","U12",1,"valpellice",0,["Valpellice","Varese","Pinerolo"]],
+["2026-12-05","11:00","U12",1,"valpellice",0,["Torino Bulls","Valpellice","Pinerolo"],
+ [["11:05–11:38","B","Torino Bulls",0],["11:45–12:18","A","Valpellice",0],["12:40–13:13","A","Pinerolo",0]],
+ ["Squadre: Valpellice, Pinerolo, Real Torino, Torino Bulls","Riscaldamento in campo alle 11:00: 2/5 minuti senza disco prima delle partite","3 contro 3 a tempo continuato, cambi volanti ogni 60 secondi al suono della sirena","Partite da 2 tempi da 15 minuti (pausa di 3 minuti tra un tempo e l'altro)","In caso di penalità esce il giocatore dal campo per il cambio in corso","Partite senza classifica · Ingaggio solo a inizio partita e in caso di goal","Pausa alle 12:25","Programma completo: 11:05 Valpe – Pinerolo (A) e Bulls – Real (B) · 11:45 Valpe – Real (A) e Bulls – Pinerolo (B) · 12:40 Pinerolo – Real (A) e Bulls – Valpe (B)"],
+ "Campo A e Campo B"],
 ["2026-12-06","10:00","U10",1,"aosta",0,["Aosta","Valpellice","Pinerolo"]],
 ["2027-01-17","11:00","U10",2,"chiavenna",0,["Chiavenna","Pinerolo","Varese"]],
 ["2027-01-23","15:00","U12",2,"bulls",0,["Torino Bulls","Aosta","Varese"]],
@@ -1274,6 +1285,16 @@ function logoInit(){
   show()}
 migTr();init();render();wire();tinit();logoInit();tab(S.tab||"cal");
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));}</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err =>
+      console.warn("Service worker non registrato:", err)
+    );
+  });
+}
+</script>
+
 </body>
 </html>

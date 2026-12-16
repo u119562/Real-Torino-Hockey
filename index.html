@@ -3,14 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07111f">
-<meta name="description" content="Real Torino Hockey Club – calendario, raggruppamenti, tornei, trasferte e statistiche.">
-<meta name="application-name" content="Real Torino">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Real Torino">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <title>Real Torino – calendario e trasferte</title>
 <style>
 :root{--ink:#000;--ice:#f2f3f5;--card:#fff;--line:#dcdee3;--red:#c8102e;--mut:#676b73;--acc:#0a66c2}
@@ -425,6 +418,14 @@ html{scroll-padding-top:12px}
 @container gl (max-width:760px){.gk{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2b{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#p-gol{padding:12px;border-radius:16px}#p-gol .card,#p-gol .panel{padding:12px}.gban{padding:20px 16px}.gk .kp .ico{width:38px;height:38px}.gk .kp b{font-size:1.5rem}}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#080d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Real Torino">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
 </head>
 <body>
 <aside class="sb" id="sb" aria-label="Pagine">
@@ -647,7 +648,7 @@ const M=[
  [["10:00–10:15","2","Valpellice",1],["10:20–10:35","1","Aosta",0],["10:40–10:55","2","Pinerolo",0],["11:00–11:15","2","Valpellice",1],["11:20–11:35","1","Aosta",0],["11:40–11:55","2","Pinerolo",0]],
  ["Squadre: Aosta, Pinerolo, Real Torino, Valpellice","Partite da 15 minuti con cambi ogni minuto","3 contro 3 · in caso di goal ingaggio a centrocampo","Programma completo, Campo 1: 10:00 Aosta – Pinerolo · 10:20 Aosta – Real Torino · 10:40 Aosta – Valpellice · 11:00 Aosta – Pinerolo · 11:20 Aosta – Real Torino · 11:40 Aosta – Valpellice","Programma completo, Campo 2: 10:00 Real Torino – Valpellice · 10:20 Pinerolo – Valpellice · 10:40 Pinerolo – Real Torino · 11:00 Real Torino – Valpellice · 11:20 Pinerolo – Valpellice · 11:40 Pinerolo – Real Torino"],
  "Campo 1 e Campo 2"],
-["2027-01-17","11:00","U10",2,"chiavenna",0,["Chiavenna","Pinerolo","Varese"]],
+["2027-01-16","11:00","U10",2,"chiavenna",0,["Chiavenna","Pinerolo","Varese"]],
 ["2027-01-23","15:00","U12",2,"bulls",0,["Torino Bulls","Aosta","Varese"]],
 ["2027-01-31","10:00","U10",2,"aosta",0,["Aosta","Chiavenna","Varese"]],
 ["2027-02-06","09:00","U12",2,"aosta",0,["Aosta","Milano","Pinerolo"]],
@@ -655,7 +656,7 @@ const M=[
 ["2027-02-20","17:30","U12",2,"real",1,["Aosta","Valpellice","Torino Bulls"]],
 ["2027-02-28","10:30","U10",2,"real",1,["Valpellice","Varese","Aosta"]],
 ["2027-03-06","18:10","U12",2,"rho",0,["Milano","Aosta","Como"]],
-["2027-03-14","12:00","U10",2,"pinerolo",0,["Pinerolo","Varese","Como"]],
+["2027-03-14","12:00","U10",2,"como",0,["Como","Varese","Pinerolo"]],
 ["2027-03-20","","U12",2,"varese",0,["Varese","Como","Aosta"]]];
 const $=id=>document.getElementById(id);
 const K="realtorino.v3";
@@ -729,7 +730,7 @@ const mid=m=>m[0]+m[2];
 let resFocus="";
 const vnm=m=>{if(m[10]){const x=T0.concat(S.tor).find(t=>t.id===m[10].tor);return x?tv(x).n:""}return ven(m[4]).n};
 const mc=m=>m[10]?(m[10].cat||"U10"):m[2];
-const TM=()=>T0.concat(S.tor).map(x=>[x.d1,x.t||"",x.n,0,x.k||"",0,S.top[x.id]||[],null,null,null,{tor:x.id,cat:x.c||""}]);
+const TM=()=>T0.concat(S.tor).map(x=>[x.d1,x.t||"",x.n,0,x.k||"",0,[...new Set((x.op||[]).concat(S.top[x.id]||[]))],x.pg||null,x.nts||null,x.cp||null,{tor:x.id,cat:x.c||""}]);
 const AM=()=>M.concat(TM());
 const srt=()=>AM().sort((a,b)=>a[0]<b[0]?-1:1);
 function migTr(){let ch=0;for(const r of S.tr){if(r.mig)continue;const x=T0.concat(S.tor).find(t=>t.id===r.t);if(!x)continue;
@@ -795,7 +796,11 @@ async function exportCal(){
   a.download="partite-real-torino.ics";document.body.appendChild(a);a.click();a.remove();
   n.textContent="File .ics scaricato: aprilo per aggiungere le partite a Calendario (Apple, Google, Outlook)."}
 const T0=[
-{id:"ciaz",n:"Torneo Ciaz",d1:"2026-12-12",d2:"2026-12-13",k:"valpellice",t:""},
+{id:"ciaz",n:"Torneo Ciaz",d1:"2026-12-12",d2:"2026-12-13",k:"valpellice",t:"09:00",nt:"8° Memorial Ciaz · Under 10 e Under 8 (squadra mista Real Torino / Valpe) · solo le partite di Real Torino",
+ op:["Valpellice Bulldogs (1)", "HC Pinerolo Storm U8 (1)", "Milano HC Prospects (1)", "HC Mastini Varese U8 (1)", "HC Pinerolo Storm (1)", "Valpellice Bulldogs U8 (1)", "Milano-Valpe (1)", "HC Pinerolo Storm U8 (2)", "HC Rivers (1)", "Valpellice Bulldogs (2)", "HC Mastini Varese U8 (2)", "Valpellice Bulldogs U8 (2)", "Milano HC Prospects (2)", "HC Pinerolo Storm (2)", "Milano-Valpe (2)", "HC Rivers (2)"],
+ pg:[["12/12 09:00–09:18","B","Valpellice Bulldogs",0],["12/12 09:46–10:04 · U8","B","HC Pinerolo Storm U8",0],["12/12 10:24–10:42","B","Milano HC Prospects",1],["12/12 10:47–11:05 · U8","A","HC Mastini Varese U8",0],["12/12 13:33–13:51","A","HC Pinerolo Storm",1],["12/12 13:33–13:51 · U8","B","Valpellice Bulldogs U8",1],["12/12 14:19–14:37","A","Milano-Valpe",0],["12/12 14:57–15:15 · U8","A","HC Pinerolo Storm U8",1],["12/12 15:20–15:38","A","HC Rivers",0],["12/12 16:21–16:39","A","Valpellice Bulldogs",1],["12/12 16:21–16:39 · U8","B","HC Mastini Varese U8",1],["12/12 17:07–17:25 · U8","B","Valpellice Bulldogs U8",0],["12/12 17:45–18:03","A","Milano HC Prospects",0],["13/12 09:00–09:18","A","HC Pinerolo Storm",0],["13/12 09:46–10:04","B","Milano-Valpe",1],["13/12 10:24–10:42","B","HC Rivers",1]],
+ cp:"Campo A e Campo B",
+ nts:["8° Memorial Ciaz a Torre Pellice · fase a gironi (Gruppo A)", "Under 10: Real Torino · Under 8: squadra mista Real Torino / Valpe (partite indicate con U8)", "Sabato 12/12: dalle 9:00 alle 18:26 · domenica 13/12: dalle 9:00 alle 10:42", "Sono riportate solo le partite di Real Torino"]},
 {id:"tpc",c:"U11",n:"Trophée des Petits Champions U11",d1:"2027-04-16",d2:"2027-04-18",k:"orcieres",t:"10:00",vg:1,w:"https://aph-hockey.com/english/trophee-des-petits-champions/",nt:"Accoglienza venerdì dalle 10:00, inizio gare 12:30, premiazioni domenica alle 18:15. Iscrizione 150 € a squadra; pasti e alloggio da 45 a 97 € a persona (non inclusi nel costo)."},
 {id:"nissa",c:"U11",n:"Nissa Cup U11",d1:"2027-05-21",d2:"2027-05-23",k:"nizza",t:"",vg:1,nt:"Sede e orari non ancora disponibili."},
 {id:"gosetto",n:"38° Torneo Internazionale “Stefano Gosetto”",d1:"2027-04-03",d2:"2027-04-04",k:"como",t:"",w:"https://www.hockeycomo.net/",nt:"Organizzato a Como. Orari, categorie e programma non ancora disponibili."}];
@@ -819,12 +824,12 @@ function rTor(){
     if(ym!==cur){cur=ym;html+=`<h2>${mesi[a.getMonth()]} ${a.getFullYear()}</h2>`}
     const past=x.d2<today;let cls="m"+(past?" past":"");if(!past&&!nd){cls+=" next";nd=true}
     const url="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(S.origin)+"&destination="+encodeURIComponent(v.q);
-    const gc="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.n)+"&dates="+ymd(a)+"/"+ymd(e)+"&ctz=Europe%2FRome&location="+encodeURIComponent(v.q)+"&details="+encodeURIComponent("Torneo · "+dd+(dd>1?" giorni":" giorno")+(x.t?" · ore "+x.t:"")+"\nPercorso: "+url);
+    const gc="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.n)+"&dates="+ymd(a)+"/"+ymd(e)+"&ctz=Europe%2FRome&location="+encodeURIComponent(v.q)+"&details="+encodeURIComponent("Torneo · "+dd+(dd>1?" giorni":" giorno")+(x.t?" · ore "+x.t:"")+(x.pg?"\nProgramma Real Torino: "+x.pg.map(pgL).join("; "):"")+"\nPercorso: "+url);
     html+=`<article class="${cls}">
       <div class="d"><b>${a.getDate()}${dd>1?"–"+b.getDate():""}</b><span>${gg[a.getDay()]}${dd>1?"–"+gg[b.getDay()]:""}</span></div>
       <div class="i"><div class="v">${esc(x.n)}</div>
         <div class="s"><span class="tag">Torneo</span>${esc(v.n)} · ${dd} ${dd>1?"giorni":"giorno"} · ${x.t?"ore "+x.t:"orario da definire"}</div>
-        <div class="s">${ar} km totali (${nv} ${nv>1?"viaggi":"viaggio"} A/R) · gasolio ${eur(f)}${tl?" + pedaggi "+eur(tl):""}</div>${x.nt?`<div class="s">${esc(x.nt)}</div>`:""}<div class="s">${rsum}</div></div>
+        <div class="s">${ar} km totali (${nv} ${nv>1?"viaggi":"viaggio"} A/R) · gasolio ${eur(f)}${tl?" + pedaggi "+eur(tl):""}</div>${x.nt?`<div class="s">${esc(x.nt)}</div>`:""}<div class="s">${rsum}</div>${x.pg?`<details class="pg"><summary>Programma e campi</summary>${x.cp?`<div class="s">${x.cp}</div>`:""}${x.pg.map(g=>`<div class="s">${esc(pgL(g))}</div>`).join("")}${(x.nts||[]).map(t=>`<div class="s">• ${esc(t)}</div>`).join("")}</details>`:""}</div>
       <div class="a"><span class="c">${eur(c)}</span><span class="lk"><a href="${url}" target="_blank" rel="noopener">Percorso</a><a href="${gc}" target="_blank" rel="noopener">+ Calendario</a><a href="#" data-tr="${x.id}">Risultati</a>${x.w?`<a href="${x.w}" target="_blank" rel="noopener">Sito</a>`:""}${T0.some(t=>t.id===x.id)?"":`<button class="x" data-d="${x.id}" aria-label="Elimina torneo">×</button>`}</span></div>
     </article>`}
   $("tlist").innerHTML=html;
@@ -955,7 +960,7 @@ const CATG={U10:["U10","U9"],U12:["U12","U11","U10"]};
 const okP=(f,n)=>{const G=CATG[f.c];if(!G)return true;const c=Object.keys(ROSTER).find(k=>ROSTER[k].includes(n));return !c||G.includes(c)};
 const okEv=(f,g)=>{const m=AM().find(x=>mid(x)===g.id);return !!m&&okM(f,m)&&(f.o==="all"||ob(g.o)===f.o)&&okP(f,g.n)};
 const EV=()=>({g:rd("g"),a:rd("a"),tw:rd("t"),bl:rd("b"),an:rd("n")});
-const ob=o=>{const b=String(o||"").replace(/\s*\((?:andata|ritorno|\d)\)\s*$/,"");return {"Aosta Gladiators":"Aosta","Varese Mastini":"Varese","HC Pinerolo":"Pinerolo","Hockey Como":"Como"}[b]||b};
+const ob=o=>{const b=String(o||"").replace(/\s*\((?:andata|ritorno|\d)\)\s*$/,"");return {"Aosta Gladiators":"Aosta","Varese Mastini":"Varese","HC Pinerolo":"Pinerolo","Hockey Como":"Como","Valpellice Bulldogs":"Valpellice","HC Pinerolo Storm":"Pinerolo"}[b]||b};
 const pc=(a,b)=>a>b?"V":a<b?"P":"N",sdt=d=>+d.slice(8,10)+"/"+ +d.slice(5,7);
 const avg=(v,n)=>n?(v/n).toFixed(1).replace(".",","):"–",pct=(v,n)=>n?Math.round(v/n*100)+"%":"–";
 function games(f){const L=[];for(const m of srt()){if(!okM(f,m))continue;const r=S.res[mid(m)]||{};
@@ -1227,7 +1232,7 @@ function wire(){
       had=r[o]&&r[o][0]!==""&&r[o][1]!=="";
     if(a==="r"){const tm=TM().find(t=>mid(t)===i);if(!tm)return;
       if(KS.some(k=>rd(k).some(g=>g.id===i&&g.o===o))||S.ev.some(e=>e.id===i&&e.o===o)){w.closest("details").querySelector(".tmsg").textContent="Non posso rimuovere "+o+": ha goal o statistiche registrati.";return}
-      const L=S.top[tm[10].tor];L.splice(L.indexOf(o),1);delete r[o];save();rRes();return}
+      const L=S.top[tm[10].tor]||[],ix=L.indexOf(o);if(ix<0){w.closest("details").querySelector(".tmsg").textContent="Questo avversario fa parte del programma ufficiale del torneo e non si può rimuovere.";return}L.splice(ix,1);delete r[o];save();rRes();return}
     if(a==="c")delete r[o];
     else{if(!had&&a[1]==="-")return;const v=r[o]=had?r[o]:[0,0],k=+a[0];v[k]=Math.max(0,v[k]+(a[1]==="+"?1:-1))}
     save();rRes()};
@@ -1285,12 +1290,16 @@ function logoInit(){
   show()}
 migTr();init();render();wire();tinit();logoInit();tab(S.tab||"cal");
 </script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Service worker:", err));
+    navigator.serviceWorker.register("./service-worker.js").catch(err =>
+      console.warn("Service worker non registrato:", err)
+    );
   });
 }
 </script>
+
 </body>
 </html>

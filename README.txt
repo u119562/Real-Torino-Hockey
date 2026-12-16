@@ -1,29 +1,33 @@
 REAL TORINO – PWA CALENDARIO E TRASFERTE
 
 CONTENUTO
-- index.html: pagina originale con supporto PWA aggiunto
-- manifest.webmanifest: nome, icone e impostazioni installazione
-- service-worker.js: cache offline della pagina e delle risorse locali
-- icons/: icone dell'app
+- index.html: applicazione originale, predisposta per l'installazione PWA
+- manifest.webmanifest: nome, icone e impostazioni dell'app
+- service-worker.js: cache offline e aggiornamento della cache
+- icons/: icone per browser, Android e iOS
 
-PUBBLICAZIONE SU GITHUB PAGES
-1. Estrai questo ZIP.
-2. Carica TUTTI i file e la cartella "icons" nella root del repository GitHub
-   (la stessa cartella in cui si trova index.html), sovrascrivendo la versione precedente.
-3. In Settings > Pages verifica: Deploy from a branch, branch main, folder /(root).
+PUBBLICAZIONE CON GITHUB PAGES
+1. Estrai tutti i file dello ZIP.
+2. Carica index.html, manifest.webmanifest, service-worker.js e la cartella icons
+   nella cartella principale (root) del repository GitHub, sovrascrivendo index.html.
+3. In GitHub apri Settings > Pages e verifica:
+   - Source: Deploy from a branch
+   - Branch: main
+   - Folder: /(root)
 4. Attendi la pubblicazione e apri il sito tramite HTTPS.
 
 INSTALLAZIONE
-- Android/Chrome: menu ⋮ > Installa app (o Aggiungi a schermata Home).
-- iPhone/iPad: Safari > Condividi > Aggiungi alla schermata Home.
-- PC: icona Installa nella barra degli indirizzi, se disponibile.
+- Android/Chrome: apri il sito e scegli "Installa app" dal menu del browser.
+- iPhone/iPad/Safari: Condividi > Aggiungi alla schermata Home.
+- PC/Chrome o Edge: usa l'icona Installa nella barra degli indirizzi, se disponibile.
 
 USO OFFLINE
-Apri il sito almeno una volta con connessione per installare la cache. La pagina e le
-risorse locali saranno poi disponibili offline. Collegamenti a Google Maps e Google
-Calendar e contenuti esterni richiedono comunque una connessione.
+Apri l'app online almeno una volta dopo la pubblicazione per consentire il primo
+caricamento e la memorizzazione dei file. In seguito la pagina principale sarà
+disponibile offline. Le funzioni che aprono Google Maps, Google Calendar o servizi
+esterni richiedono comunque una connessione internet.
 
-AGGIORNAMENTI
-Quando sostituisci i file sul repository, il service worker aggiorna la cache alla
-successiva visita online. Se in futuro modifichi ancora la PWA, incrementa il valore
-CACHE_NAME in service-worker.js (ad esempio v2) per forzare un nuovo aggiornamento.
+NOTA
+I dati gestiti dall'app restano soggetti al comportamento di salvataggio già
+previsto dal file HTML originale. Il service worker memorizza la shell
+dell'applicazione e le risorse locali; non sincronizza i dati tra dispositivi.
